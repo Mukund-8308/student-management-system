@@ -61,6 +61,35 @@ void displayStudents(struct Student s[], int count) {
     }
 }
 
+
+void searchStudent(struct Student s[], int count) {
+
+    int roll, found = 0;
+
+    printf("\nEnter Roll Number to Search: ");
+    scanf("%d", &roll);
+
+    for (int i = 0; i < count; i++) {
+
+        if (s[i].rollNo == roll) {
+
+            printf("\nStudent Found!\n");
+
+            printf("Roll Number: %d\n", s[i].rollNo);
+            printf("Name: %s\n", s[i].name);
+            printf("Branch: %s\n", s[i].branch);
+            printf("Marks: %.2f\n", s[i].marks);
+
+            found = 1;
+            break;
+        }
+    }
+
+    if (found == 0) {
+        printf("\nStudent not found!\n");
+    }
+}
+
 int main() {
 
     struct Student students[MAX];
@@ -76,7 +105,8 @@ int main() {
 
         printf("1. Add Student\n");
         printf("2. Display Students\n");
-        printf("3. Exit\n");
+        printf("3. Search Student\n");
+        printf("4. Exit\n");
 
         printf("\nEnter your choice: ");
         scanf("%d", &choice);
@@ -92,6 +122,10 @@ int main() {
                 break;
 
             case 3:
+                searchStudent(students, count);
+                break;    
+           
+            case 4:
                 printf("\nExiting program...\n");
                 break;
 
@@ -99,7 +133,7 @@ int main() {
                 printf("\nInvalid choice! Try again.\n");
         }
 
-    } while (choice != 3);
+    } while (choice != 4);
 
     return 0;
 }
