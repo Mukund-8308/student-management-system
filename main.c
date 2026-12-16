@@ -61,6 +61,7 @@ void displayStudents(struct Student s[], int count) {
     }
 }
 
+// Function to search students
 void searchStudent(struct Student s[], int count) {
 
     int roll, found = 0;
@@ -89,6 +90,7 @@ void searchStudent(struct Student s[], int count) {
     }
 }
 
+// Function to update students info
 void updateStudent(struct Student s[], int count) {
 
     int roll, found = 0;
@@ -126,6 +128,7 @@ void updateStudent(struct Student s[], int count) {
     }
 }
 
+// Function to delete students info
 void deleteStudent(struct Student s[], int *count) {
 
     int roll, found = 0;
