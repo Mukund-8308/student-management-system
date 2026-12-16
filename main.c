@@ -1,0 +1,105 @@
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 100
+
+// Structure to store student details
+struct Student {
+    int rollNo;
+    char name[50];
+    char branch[20];
+    float marks;
+};
+
+// Function to add students
+void addStudent(struct Student s[], int *count) {
+
+    if (*count >= MAX) {
+        printf("\nStudent limit reached!\n");
+        return;
+    }
+
+    printf("\nEnter Roll Number: ");
+    scanf("%d", &s[*count].rollNo);
+    getchar();
+
+    printf("Enter Name: ");
+    fgets(s[*count].name, 50, stdin);
+    s[*count].name[strcspn(s[*count].name, "\n")] = '\0';
+
+    printf("Enter Branch: ");
+    fgets(s[*count].branch, 20, stdin);
+    s[*count].branch[strcspn(s[*count].branch, "\n")] = '\0';
+
+    printf("Enter Marks: ");
+    scanf("%f", &s[*count].marks);
+
+    (*count)++;
+
+    printf("\nStudent added successfully!\n");
+}
+
+// Function to display students
+void displayStudents(struct Student s[], int count) {
+
+    if (count == 0) {
+        printf("\nNo student records found!\n");
+        return;
+    }
+
+    printf("\n========== STUDENT RECORDS ==========\n");
+
+    for (int i = 0; i < count; i++) {
+
+        printf("\nStudent %d\n", i + 1);
+        printf("Roll Number: %d\n", s[i].rollNo);
+        printf("Name: %s\n", s[i].name);
+        printf("Branch: %s\n", s[i].branch);
+        printf("Marks: %.2f\n", s[i].marks);
+
+    }
+}
+
+int main() {
+
+    struct Student students[MAX];
+
+    int count = 0;
+    int choice;
+
+    do {
+
+        printf("\n================================\n");
+        printf("   STUDENT MANAGEMENT SYSTEM\n");
+        printf("================================\n");
+
+        printf("1. Add Student\n");
+        printf("2. Display Students\n");
+        printf("3. Exit\n");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+            case 1:
+                addStudent(students, &count);
+                break;
+
+            case 2:
+                displayStudents(students, count);
+                break;
+
+            case 3:
+                printf("\nExiting program...\n");
+                break;
+
+            default:
+                printf("\nInvalid choice! Try again.\n");
+        }
+
+    } while (choice != 3);
+
+    return 0;
+}
