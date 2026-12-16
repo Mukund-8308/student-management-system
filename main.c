@@ -61,7 +61,6 @@ void displayStudents(struct Student s[], int count) {
     }
 }
 
-
 void searchStudent(struct Student s[], int count) {
 
     int roll, found = 0;
@@ -90,6 +89,72 @@ void searchStudent(struct Student s[], int count) {
     }
 }
 
+void updateStudent(struct Student s[], int count) {
+
+    int roll, found = 0;
+
+    printf("\nEnter Roll Number to Update: ");
+    scanf("%d", &roll);
+
+    for (int i = 0; i < count; i++) {
+
+        if (s[i].rollNo == roll) {
+
+            printf("\nStudent Found!\n");
+
+            printf("Enter New Name: ");
+            getchar();
+            fgets(s[i].name, 50, stdin);
+            s[i].name[strcspn(s[i].name, "\n")] = '\0';
+
+            printf("Enter New Branch: ");
+            fgets(s[i].branch, 20, stdin);
+            s[i].branch[strcspn(s[i].branch, "\n")] = '\0';
+
+            printf("Enter New Marks: ");
+            scanf("%f", &s[i].marks);
+
+            printf("\nStudent Updated Successfully!\n");
+
+            found = 1;
+            break;
+        }
+    }
+
+    if (found == 0) {
+        printf("\nStudent not found!\n");
+    }
+}
+
+void deleteStudent(struct Student s[], int *count) {
+
+    int roll, found = 0;
+
+    printf("\nEnter Roll Number to Delete: ");
+    scanf("%d", &roll);
+
+    for (int i = 0; i < *count; i++) {
+
+        if (s[i].rollNo == roll) {
+
+            for (int j = i; j < *count - 1; j++) {
+                s[j] = s[j + 1];
+            }
+
+            (*count)--;
+
+            printf("\nStudent Deleted Successfully!\n");
+
+            found = 1;
+            break;
+        }
+    }
+
+    if (found == 0) {
+        printf("\nStudent not found!\n");
+    }
+}
+
 int main() {
 
     struct Student students[MAX];
@@ -97,43 +162,54 @@ int main() {
     int count = 0;
     int choice;
 
-    do {
+    
+do {
 
-        printf("\n================================\n");
-        printf("   STUDENT MANAGEMENT SYSTEM\n");
-        printf("================================\n");
+    printf("\n================================\n");
+    printf("   STUDENT MANAGEMENT SYSTEM\n");
+    printf("================================\n");
 
-        printf("1. Add Student\n");
-        printf("2. Display Students\n");
-        printf("3. Search Student\n");
-        printf("4. Exit\n");
+    printf("1. Add Student\n");
+    printf("2. Display Students\n");
+    printf("3. Search Student\n");
+    printf("4. Update Student\n");
+    printf("5. Delete Student\n");
+    printf("6. Exit\n");
 
-        printf("\nEnter your choice: ");
-        scanf("%d", &choice);
+    printf("\nEnter your choice: ");
+    scanf("%d", &choice);
 
-        switch (choice) {
+    switch (choice) {
 
-            case 1:
-                addStudent(students, &count);
-                break;
+        case 1:
+            addStudent(students, &count);
+            break;
 
-            case 2:
-                displayStudents(students, count);
-                break;
+        case 2:
+            displayStudents(students, count);
+            break;
 
-            case 3:
-                searchStudent(students, count);
-                break;    
-           
-            case 4:
-                printf("\nExiting program...\n");
-                break;
+        case 3:
+            searchStudent(students, count);
+            break;
 
-            default:
-                printf("\nInvalid choice! Try again.\n");
-        }
+        case 4:
+            updateStudent(students, count);
+            break;
 
-    } while (choice != 4);
+        case 5:
+            deleteStudent(students, &count);
+            break;
+
+        case 6:
+            printf("\nExiting program...\n");
+            break;
+
+        default:
+            printf("\nInvalid choice! Try again.\n");
+    }
+
+} while (choice != 6);
 
     return 0;
 }
