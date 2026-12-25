@@ -157,12 +157,47 @@ void deleteStudent(struct Student s[], int *count) {
         printf("\nStudent not found!\n");
     }
 }
+ void saveStudents(struct Student s[], int count){
+    FILE*fp;
+    fp = fopen("students.data", "wb");
+    if(fp==NULL){
+        printf("\nError saving students records\n");
+        return;
+    }
+    fwrite(s, sizeof(struct Student), count, fp);
+    fclose(fp);
+    printf("\nRecords saved successfully!\n");
+ }
+
+int loadStudents(struct Student s[]) {
+
+    FILE *fp;
+
+    int count = 0;
+
+    fp = fopen("students.data", "rb");
+
+    if (fp == NULL) {
+        return 0;
+    }
+
+    while (count < MAX &&
+           fread(&s[count], sizeof(struct Student), 1, fp) == 1) {
+
+        count++;
+    }
+
+    fclose(fp);
+
+    return count;
+}
 
 int main() {
 
     struct Student students[MAX];
 
-    int count = 0;
+    int count = loadStudents(students);
+    printf("\nStudents records loaded\n", count);
     int choice;
 
     
@@ -186,6 +221,7 @@ do {
 
         case 1:
             addStudent(students, &count);
+            saveStudents(students, count);
             break;
 
         case 2:
@@ -198,10 +234,12 @@ do {
 
         case 4:
             updateStudent(students, count);
+            saveStudents(students, count);
             break;
 
         case 5:
             deleteStudent(students, &count);
+            saveStudents(students, count);
             break;
 
         case 6:
