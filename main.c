@@ -157,6 +157,29 @@ void deleteStudent(struct Student s[], int *count) {
         printf("\nStudent not found!\n");
     }
 }
+
+void sortStudents(struct Student s[], int count) {
+
+    struct Student temp;
+
+    for (int i = 0; i < count - 1; i++) {
+
+        for (int j = 0; j < count - i - 1; j++) {
+
+            if (s[j].rollNo > s[j + 1].rollNo) {
+
+                temp = s[j];
+
+                s[j] = s[j + 1];
+
+                s[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\nStudents sorted successfully!\n");
+}
+
  void saveStudents(struct Student s[], int count){
     FILE*fp;
     fp = fopen("students.data", "wb");
@@ -212,7 +235,8 @@ do {
     printf("3. Search Student\n");
     printf("4. Update Student\n");
     printf("5. Delete Student\n");
-    printf("6. Exit\n");
+    printf("6. Sort Students by Roll Number\n");
+    printf("7. Exit\n");
 
     printf("\nEnter your choice: ");
     scanf("%d", &choice);
@@ -243,6 +267,11 @@ do {
             break;
 
         case 6:
+            sortStudents(students, count);
+            saveStudents(students, count);
+            break;
+
+        case 7:
             printf("\nExiting program...\n");
             break;
 
@@ -250,7 +279,7 @@ do {
             printf("\nInvalid choice! Try again.\n");
     }
 
-} while (choice != 6);
+} while (choice != 7);
 
     return 0;
 }
