@@ -297,3 +297,152 @@ int loadStudents(struct Student s[]) {
 
     return count;
 }
+
+//Calculate average Marks 
+void calculateAverage(struct Student s[], int count)
+{
+    if (count == 0)
+    {
+        printf("No students available!\n");
+        return;
+    }
+
+    float total = 0;
+
+    for (int i = 0; i < count; i++)
+    {
+        total += s[i].marks;
+    }
+
+    printf("Average Marks: %.2f\n", total / count);
+}
+
+//to find topper
+void showTopper(struct Student s[], int count)
+{
+    if (count == 0)
+    {
+        printf("No students available!\n");
+        return;
+    }
+
+    int highest = 0;
+
+    for (int i = 1; i < count; i++)
+    {
+        if (s[i].marks > s[highest].marks)
+        {
+            highest = i;
+        }
+    }
+
+    printf("\nTopper Details\n");
+    printf("Name: %s\n", s[highest].name);
+    printf("Roll Number: %d\n", s[highest].rollNo);
+    printf("Marks: %.2f\n", s[highest].marks);
+}
+
+//to find lowest scorer
+void showLowestScorer(struct Student s[], int count)
+{
+    if (count == 0)
+    {
+        printf("No students available!\n");
+        return;
+    }
+
+    int lowest = 0;
+
+    for (int i = 1; i < count; i++)
+    {
+        if (s[i].marks < s[lowest].marks)
+        {
+            lowest = i;
+        }
+    }
+
+    printf("\nLowest Scorer Details\n");
+    printf("Name: %s\n", s[lowest].name);
+    printf("Roll Number: %d\n", s[lowest].rollNo);
+    printf("Marks: %.2f\n", s[lowest].marks);
+}
+
+//to find branch statistics
+void showBranchStatistics(struct Student s[], int count)
+{
+    if (count == 0)
+    {
+        printf("No students available!\n");
+        return;
+    }
+
+    printf("\nBranch Statistics\n");
+
+    for (int i = 0; i < count; i++)
+    {
+        int alreadyCounted = 0;
+
+        for (int j = 0; j < i; j++)
+        {
+            if (strcmp(s[i].branch, s[j].branch) == 0)
+            {
+                alreadyCounted = 1;
+                break;
+            }
+        }
+
+        if (!alreadyCounted)
+        {
+            int branchCount = 0;
+
+            for (int j = 0; j < count; j++)
+            {
+                if (strcmp(s[i].branch, s[j].branch) == 0)
+                {
+                    branchCount++;
+                }
+            }
+
+            printf("%s: %d students\n",
+                   s[i].branch, branchCount);
+        }
+    }
+}
+
+//Generate Individual Performance Report
+void generateReport(struct Student s[], int count)
+{
+    if (count == 0)
+    {
+        printf("No students available!\n");
+        return;
+    }
+
+    int roll, found = 0;
+
+    printf("Enter Roll Number: ");
+    scanf("%d", &roll);
+
+    for (int i = 0; i < count; i++)
+    {
+        if (s[i].rollNo == roll)
+        {
+            printf("\n--- Student Report ---\n");
+            printf("Name: %s\n", s[i].name);
+            printf("Roll Number: %d\n", s[i].rollNo);
+            printf("Branch: %s\n", s[i].branch);
+            printf("Marks: %.2f\n", s[i].marks);
+
+            if (s[i].marks >= 40)
+                printf("Performance: Pass\n");
+            else
+                printf("Performance: Needs Improvement\n");
+
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found)
+        printf("Student not found!\n");
+}

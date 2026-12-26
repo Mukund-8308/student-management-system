@@ -34,4 +34,14 @@ int loadStudents(struct Student s[]);
 
 void sortStudents(struct Student s[], int count);
 
+void calculateAverage(struct Student s[], int count);
+
+void showTopper(struct Student s[], int count);
+
+void showLowestScorer(struct Student s[], int count);
+
+void showBranchStatistics(struct Student s[], int count);
+
+void generateReport(struct Student s[], int count);
+
 #endif

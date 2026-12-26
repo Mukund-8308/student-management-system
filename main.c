@@ -22,7 +22,13 @@ do {
     printf("4. Update Student\n");
     printf("5. Delete Student\n");
     printf("6. Sort Students by Roll Number\n");
-    printf("7. Exit\n");
+    printf("7. Calculate Average Marks\n");
+    printf("8. Show Topper\n");
+    printf("9. Show Lowest Scorer\n");
+    printf("10. Branch Statistics\n");
+    printf("11. Generate Student Report\n");
+    printf("12. Exit\n"); 
+   
 
     printf("\nEnter your choice: ");
     if (scanf("%d", &choice) != 1) {
@@ -62,14 +68,35 @@ do {
             break;
 
         case 7:
-            printf("\nExiting program...\n");
+            calculateAverage(students, count);
+            break;
+
+        case 8:
+            showTopper(students, count);
+            break;
+
+        case 9:
+            showLowestScorer(students, count);
+            break;
+
+        case 10:
+            showBranchStatistics(students, count);
+            break;
+
+        case 11:
+         generateReport(students, count);
+            break;
+
+        case 12:
+            saveStudents(students, count);
+            printf("Exiting...\n");
             break;
 
         default:
             printf("\nInvalid choice! Try again.\n");
     }
 
-} while (choice != 7);
+} while (choice != 12);
 
     return 0;
 }
