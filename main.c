@@ -12,28 +12,106 @@ struct Student {
     float marks;
 };
 
+int isDuplicate(struct Student s[], int count, int roll) {
+
+    for (int i = 0; i < count; i++) {
+
+        if (s[i].rollNo == roll) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
 // Function to add students
+
+void clearInputBuffer() {
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF) {
+    }
+}
+
 void addStudent(struct Student s[], int *count) {
+
+    int roll;
 
     if (*count >= MAX) {
         printf("\nStudent limit reached!\n");
         return;
     }
 
+    // Validate roll number
     printf("\nEnter Roll Number: ");
-    scanf("%d", &s[*count].rollNo);
-    getchar();
 
-    printf("Enter Name: ");
-    fgets(s[*count].name, 50, stdin);
-    s[*count].name[strcspn(s[*count].name, "\n")] = '\0';
+    if (scanf("%d", &roll) != 1) {
+        printf("\nInvalid roll number!\n");
+        clearInputBuffer();
+        return;
+    }
 
-    printf("Enter Branch: ");
-    fgets(s[*count].branch, 20, stdin);
-    s[*count].branch[strcspn(s[*count].branch, "\n")] = '\0';
+    clearInputBuffer();
 
-    printf("Enter Marks: ");
-    scanf("%f", &s[*count].marks);
+    if (roll <= 0) {
+        printf("\nRoll number must be positive!\n");
+        return;
+    }
+
+    // Check duplicate roll number
+    if (isDuplicate(s, *count, roll)) {
+        printf("\nRoll number already exists!\n");
+        return;
+    }
+
+    s[*count].rollNo = roll;
+
+    // Validate name
+    do {
+        printf("Enter Name: ");
+
+        fgets(s[*count].name, 50, stdin);
+
+        s[*count].name[strcspn(s[*count].name, "\n")] = '\0';
+
+        if (strlen(s[*count].name) == 0) {
+            printf("Name cannot be empty!\n");
+        }
+
+    } while (strlen(s[*count].name) == 0);
+
+    // Validate branch
+    do {
+        printf("Enter Branch: ");
+
+        fgets(s[*count].branch, 20, stdin);
+
+        s[*count].branch[strcspn(s[*count].branch, "\n")] = '\0';
+
+        if (strlen(s[*count].branch) == 0) {
+            printf("Branch cannot be empty!\n");
+        }
+
+    } while (strlen(s[*count].branch) == 0);
+
+    // Validate marks
+    while (1) {
+
+        printf("Enter Marks (0-100): ");
+
+        if (scanf("%f", &s[*count].marks) != 1) {
+            printf("Invalid input! Enter a number.\n");
+            clearInputBuffer();
+            continue;
+        }
+
+        clearInputBuffer();
+
+        if (s[*count].marks < 0 || s[*count].marks > 100) {
+            printf("Marks must be between 0 and 100!\n");
+            continue;
+        }
+
+        break;
+    }
 
     (*count)++;
 
@@ -113,9 +191,26 @@ void updateStudent(struct Student s[], int count) {
             fgets(s[i].branch, 20, stdin);
             s[i].branch[strcspn(s[i].branch, "\n")] = '\0';
 
-            printf("Enter New Marks: ");
-            scanf("%f", &s[i].marks);
+            
+            while (1) {
 
+             printf("Enter New Marks (0-100): ");
+
+             if (scanf("%f", &s[i].marks) != 1) {
+             printf("Invalid input! Enter a number.\n");
+             clearInputBuffer();
+             continue;
+             }
+
+             clearInputBuffer();
+
+             if (s[i].marks < 0 || s[i].marks > 100) {
+             printf("Marks must be between 0 and 100!\n");
+             continue;
+             }
+
+             break;
+            }
             printf("\nStudent Updated Successfully!\n");
 
             found = 1;
@@ -220,7 +315,7 @@ int main() {
     struct Student students[MAX];
 
     int count = loadStudents(students);
-    printf("\nStudents records loaded\n", count);
+    printf("\n%dStudents records loaded\n", count);
     int choice;
 
     
@@ -239,7 +334,11 @@ do {
     printf("7. Exit\n");
 
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    if (scanf("%d", &choice) != 1) {
+     printf("\nInvalid input! Enter a number.\n");
+     clearInputBuffer();
+     choice = 0;
+    }
 
     switch (choice) {
 
