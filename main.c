@@ -8,7 +8,7 @@ int main() {
 
     int count = loadStudents(students);
     int choice;
-    printf("\n%dStudents records loaded\n", count);
+    printf("\n%d Students records loaded\n", count);
     
 do {
 
