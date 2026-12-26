@@ -4,6 +4,7 @@
 
 #define MAX 100
 
+// Structure to store student details
 struct Student {
     int rollNo;
     char name[50];

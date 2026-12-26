@@ -2,16 +2,6 @@
 #include <stdio.h>
 #include "student.h"
 
-#define MAX 100
-
-// Structure to store student details
-struct Student {
-    int rollNo;
-    char name[50];
-    char branch[20];
-    float marks;
-};
-
 int main() {
 
     struct Student students[MAX];
